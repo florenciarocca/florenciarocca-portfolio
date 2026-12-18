@@ -237,7 +237,7 @@
   @media (max-width: 860px){
     /* en vertical: encuadre para que se vean la persona y las teclas */
     .hero-bg{ height:100vh; background-position: 13% center; }
-    .hero{ justify-content:flex-start; padding-top: 5.6rem; }
+    .hero{ justify-content:flex-start; padding-top: 39vh; }
   }
   .hero .sub{
     margin-top: 0.7rem;
@@ -349,14 +349,20 @@
     .bio-text-col{
       position:relative; z-index:1;
       margin-left:0; min-height:auto;
-      padding: 7.5rem 1.5rem 6.5rem;
-      /* película marrón traslúcida: se funde con la foto arriba y con el fondo abajo */
+      /* el texto empieza a asomar a la altura de la mano de la foto */
+      margin-top: -24vh;
+      padding: 2.2rem 1.5rem 6.5rem;
+      /* película marrón traslúcida: borde superior muy difuso (justo encima de BIO) y fundido al fondo abajo */
       background: linear-gradient(180deg,
         rgba(36,18,7,0) 0,
-        rgba(36,18,7,0.72) 6.5rem,
+        rgba(36,18,7,0.03) 0.5rem,
+        rgba(36,18,7,0.10) 1.1rem,
+        rgba(36,18,7,0.24) 1.7rem,
+        rgba(36,18,7,0.42) 2.4rem,
+        rgba(36,18,7,0.60) 3.2rem,
+        rgba(36,18,7,0.72) 4.2rem,
         rgba(36,18,7,0.80) calc(100% - 11rem),
         var(--choco) 100%);
-      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
     }
     .bio-text-col p{ color: rgba(246,243,236,0.9); }
   }
@@ -398,7 +404,10 @@
   .gal-next{ right: 1.4rem; }
   @media (max-width: 700px){
     /* mismas proporciones que en desktop: nada recortado, las horizontales simplemente quedan más chicas */
-    .gal-btn{ display:none; }
+    .gal-btn{ width:40px; height:40px; background: rgba(36,18,7,0.55); border-color: rgba(241,217,138,0.6); }
+    .gal-btn svg{ width:18px; height:18px; }
+    .gal-prev{ left: 0.4rem; }
+    .gal-next{ right: 0.4rem; }
     .gal-track{ gap:0.8rem; padding: 0.5rem 1rem; align-items:center; }
     .gal-slide{ height:auto; display:flex; align-items:center; }
     .gal-slide img{
@@ -852,13 +861,13 @@
         </a>
       </div>
       <div class="nav-item">
-        <a href="mailto:florenciapianist@gmail.com" aria-label="Email">
+        <a class="pre-mail" href="mailto:florenciapianist@gmail.com?body=Consulta%20desde%20sitio%20web%3A%20" aria-label="Email">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
           <span class="m-label">Email</span>
         </a>
       </div>
       <div class="nav-item">
-        <a href="https://wa.me/5492214093661" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <a class="pre-wa" href="https://wa.me/5492214093661?text=Consulta%20desde%20sitio%20web%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
           <span class="m-label">WhatsApp</span>
         </a>
@@ -1030,10 +1039,10 @@
         </form>
 
         <div class="contact-side">
-          <a href="https://wa.me/5492214093661?text=Consulta%20desde%20sitio%20web%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <a class="pre-wa" href="https://wa.me/5492214093661?text=Consulta%20desde%20sitio%20web%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
           </a>
-          <a href="mailto:florenciapianist@gmail.com?body=Consulta%20desde%20sitio%20web%3A%20" aria-label="Email">
+          <a class="pre-mail" href="mailto:florenciapianist@gmail.com?body=Consulta%20desde%20sitio%20web%3A%20" aria-label="Email">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
           </a>
         </div>
@@ -1358,6 +1367,10 @@
       document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', en ? EN[el.dataset.i18nAria] : ES[el.dataset.i18nAria + '|a']); });
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', en ? EN[el.dataset.i18nAlt] : ES[el.dataset.i18nAlt + '|alt']); });
       galImgs.forEach((img, i) => img.setAttribute('alt', en ? GAL_ALT_EN[i] : galES[i]));
+      // mensaje prellenado de WhatsApp / email en el idioma del sitio
+      const preMsg = encodeURIComponent(en ? 'Inquiry from website: ' : 'Consulta desde sitio web: ');
+      document.querySelectorAll('a.pre-wa').forEach(a => { a.href = 'https://wa.me/5492214093661?text=' + preMsg; });
+      document.querySelectorAll('a.pre-mail').forEach(a => { a.href = 'mailto:florenciapianist@gmail.com?body=' + preMsg; });
       document.title = en ? EN.doc_title : titleES;
       if (docDescEl) docDescEl.content = en ? EN.doc_desc : descES;
       document.querySelectorAll('.lang-switch button').forEach(b => {
