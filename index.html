@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florencia Rocca — Pianista</title>
+<meta name="description" content="Florencia Rocca, pianista. Portfolio, biografía, proyecto Tango Austral y partituras originales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300&family=Italiana&family=Josefin+Sans:wght@200;300;400;500;600&family=Tangerine:wght@400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d0b09;
+    --bg-alt: #161310;
+    --choco: #241207;
+    --choco-2: #180b04;
+    --ivory: #f6f3ec;
+    --ivory-dim: rgba(246,243,236,0.72);
+    --wine: #7a3326;
+    --wine-dim: #a3604a;
+    --gold: #c9a227;
+    --gold-light: #f1d98a;
+    --line: rgba(246,243,236,0.14);
+    --line-wine: rgba(122,51,38,0.22);
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    font-weight:300;
+    overflow-x: hidden;
+  }
+  h1,h2,h3{
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200;
+    margin:0;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position: fixed;
+    top:0; left:0; width:100%;
+    height: 84px;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .nav-inner{
+    position:relative;
+    width:100%; height:100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .nav-bar{
+    display:flex;
+    align-items:center;
+    pointer-events:auto;
+  }
+  .nav-item{
+    width: 0;
+    margin-right: 0;
+    opacity: 0;
+    overflow:hidden;
+    transform: translateX(26px);
+    transition: width 0.55s cubic-bezier(.65,0,.35,1), margin-right 0.55s cubic-bezier(.65,0,.35,1), opacity 0.4s ease, transform 0.55s cubic-bezier(.65,0,.35,1);
+    display:flex; align-items:center;
+  }
+  .nav-item a{ display:flex; align-items:center; color: var(--ivory); opacity:0.92; transition: color 0.25s, opacity 0.25s; }
+  .nav-item a:hover{ color: var(--gold-light); opacity:1; }
+  @media (min-width: 861px){
+    .nav.nav-on-light .nav-item a{ color: var(--wine); }
+    .nav.nav-on-light .nav-item a:hover{ color: var(--choco); }
+  }
+  .nav-item svg{ width:19px; height:19px; flex-shrink:0; }
+  .nav-item .m-label{ display:none; }
+  .nav-text{
+    font-family:'Josefin Sans', sans-serif;
+    font-weight:300;
+    font-size:0.84rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  .nav-bar.open .nav-item{
+    width: 24px;
+    margin-right: 1.75rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .nav-item.text-link{ width:auto; max-width:0; }
+  .nav-bar.open .nav-item.text-link{ width:auto; max-width:160px; }
+  .nav-bar.open .nav-item:nth-child(1){ transition-delay: 0.42s; }
+  .nav-bar.open .nav-item:nth-child(2){ transition-delay: 0.35s; }
+  .nav-bar.open .nav-item:nth-child(3){ transition-delay: 0.28s; }
+  .nav-bar.open .nav-item:nth-child(4){ transition-delay: 0.21s; }
+  .nav-bar.open .nav-item:nth-child(5){ transition-delay: 0.14s; }
+  .nav-bar.open .nav-item:nth-child(6){ transition-delay: 0.07s; }
+
+  .note-toggle{
+    width: 44px; height:44px;
+    display:flex; align-items:center; justify-content:center;
+    background:none; border:none; cursor:pointer;
+    pointer-events:auto;
+    flex-shrink:0;
+  }
+  .note-char{
+    font-size: 1.9rem;
+    line-height: 1;
+    background: linear-gradient(115deg, #7a5c14 0%, #c9a227 18%, #f1d98a 38%, #fffbea 50%, #f1d98a 62%, #c9a227 82%, #7a5c14 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 7px rgba(241,217,138,0.5));
+    animation: noteShine 3.4s ease-in-out infinite;
+  }
+  @keyframes noteShine{
+    0%{ background-position: 0% 0; }
+    50%{ background-position: 100% 0; }
+    100%{ background-position: 0% 0; }
+  }
+
+  @media (max-width: 860px){
+    .nav-inner{ justify-content:flex-end; }
+    .nav-bar{ position:relative; }
+    .nav-bar .nav-item{
+      position:absolute;
+      top: 3.6rem; right:0;
+      width: 240px !important;
+      max-width: 70vw;
+      margin:0 !important;
+      height:0;
+      opacity:0;
+      transform: translateY(-8px);
+      overflow:hidden;
+      transition: height 0.4s ease, opacity 0.35s ease, transform 0.4s ease;
+      background: #0d0b09;
+    }
+    .nav-bar.open .nav-item{
+      height: 46px;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .nav-bar.open .nav-item:nth-child(1){ top: 3.6rem; }
+    .nav-bar.open .nav-item:nth-child(2){ top: calc(3.6rem + 46px); }
+    .nav-bar.open .nav-item:nth-child(3){ top: calc(3.6rem + 92px); }
+    .nav-bar.open .nav-item:nth-child(4){ top: calc(3.6rem + 138px); }
+    .nav-bar.open .nav-item:nth-child(5){ top: calc(3.6rem + 184px); }
+    .nav-bar.open .nav-item:nth-child(6){ top: calc(3.6rem + 230px); }
+    .nav-item a{
+      width:100%; height:100%;
+      padding: 0 1.3rem;
+      border-radius: 14px;
+      border: 1px solid rgba(248,239,220,0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav-item .m-label{
+      display:inline-block;
+      margin-left: 0.7rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-text{ font-size: 0.8rem; letter-spacing: 0.1em; }
+    .nav-bar.open .nav-item.text-link{ max-width:240px; }
+  }
+
+  /* ---- Selector de idioma ES / EN ---- */
+  .lang-switch{
+    position:absolute; right:2rem; top:50%; transform:translateY(-50%);
+    display:flex; align-items:center; gap:0.3rem;
+    pointer-events:auto;
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:300;
+    font-size:0.84rem; line-height:1; letter-spacing:0.08em;
+    color: var(--ivory);
+  }
+  .lang-switch button{
+    background:none; border:none; padding:0 0.1rem; margin:0;
+    font:inherit; color:inherit; cursor:pointer;
+    opacity:0.55; transition: opacity .35s ease, color .35s ease;
+  }
+  .lang-switch button:hover{ opacity:1; }
+  .lang-switch button.active{ opacity:1; color: var(--gold-light); }
+  .lang-switch .sep{ opacity:0.4; }
+  .nav.nav-on-light .lang-switch{ color: var(--wine); }
+  .nav.nav-on-light .lang-switch button.active{ color: var(--wine); }
+  @media (max-width: 860px){
+    .lang-switch{ right: calc(2rem + 44px + 0.4rem); font-size:0.8rem; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero-bg{
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100vh;
+    z-index:0;
+    background-image: url('https://img.florenciarocca.com/hero-flor-piano.jpg');
+    background-size: cover;
+    background-position: center 30%;
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(24,11,4,0.55) 0%, rgba(24,11,4,0.4) 32%, rgba(20,9,3,0.72) 78%, rgba(16,7,3,0.94) 100%),
+      linear-gradient(90deg, rgba(20,9,3,0.5) 0%, rgba(20,9,3,0.1) 40%, rgba(20,9,3,0.4) 100%);
+  }
+  .hero{
+    position: fixed;
+    top:0; left:0;
+    width:100%;
+    height: 58vh;
+    min-height: 420px;
+    z-index: 1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 8.5rem 1.5rem 0;
+    pointer-events:none;
+  }
+  .hero h1{
+    font-family: 'Tangerine', cursive;
+    font-weight: 400;
+    font-size: clamp(3.4rem, 9vw, 6.2rem);
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+    text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+  }
+  @media (max-width: 560px){
+    .hero h1{ font-size: clamp(2.6rem, 13vw, 3.4rem); }
+  }
+  .hero .sub{
+    margin-top: 0.7rem;
+    font-family:'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.7rem, 1.4vw, 0.85rem);
+    letter-spacing: 0.5em;
+    color: var(--gold-light);
+    padding-left: 0.5em;
+  }
+  .hero .hairline{
+    width: 56px; height:1px;
+    background: var(--gold);
+    margin: 1.2rem 0;
+    opacity:0.8;
+  }
+
+  /* ---------- MAIN (slides over fixed hero) ---------- */
+  main{
+    position: relative;
+    z-index: 2;
+    margin-top: 100vh;
+    background: var(--bg);
+    box-shadow: 0 -40px 60px -20px rgba(0,0,0,0.6);
+  }
+  section{
+    padding: 7rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .eyebrow{
+    display:block;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+  .section-title{
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2.6rem;
+  }
+
+  /* ---- BIO ---- */
+  #bio{ padding:0; max-width:none; background: var(--choco); }
+  .bio-grid2{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .bio-sticky{
+    position: sticky;
+    top:0;
+    height:100vh;
+    background-image: url('https://img.florenciarocca.com/bio-flor.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .bio-sticky::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(90deg, transparent 40%, rgba(36,18,7,0.65) 75%, var(--choco) 100%);
+  }
+  .bio-text-col{
+    padding: 7rem 2.5rem 7rem 2.2rem;
+    margin-left: -70px;
+    position:relative;
+    z-index:1;
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .bio-text-col h2{ font-size: clamp(2.2rem, 4vw, 3rem); margin-bottom: 2rem; }
+  .bio-text-col p{
+    color: var(--ivory-dim);
+    line-height: 1.85;
+    font-size: 1.02rem;
+    margin: 0 0 1.2rem;
+    max-width: none;
+  }
+  .bio-text-col em{ font-style: italic; color: inherit; }
+  .bio-text-col .bio-tango,
+  .bio-text-col .bio-link{
+    color: var(--gold-light);
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.9s cubic-bezier(.22,.7,.2,1);
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+  }
+  .bio-text-col .bio-tango{ font-weight: 700; }
+  .bio-text-col .bio-tango:hover,
+  .bio-text-col .bio-link:hover{ background-size: 100% 1px; }
+  .bio-text-col .placeholder{
+    font-style: italic;
+    color: var(--ivory);
+    font-size: 0.92rem;
+    max-width: 480px;
+  }
+  @media (max-width: 860px){
+    .bio-grid2{ grid-template-columns: 1fr; }
+    .bio-sticky{ position:static; height: 52vh; }
+    .bio-sticky::after{ background: linear-gradient(180deg, transparent 35%, rgba(36,18,7,0.6) 70%, var(--choco) 100%); }
+    .bio-text-col{ margin-left:0; padding: 3rem 1.5rem 4rem; min-height:auto; }
+  }
+
+  /* ---- GALERÍA (tira desplazable, sin lightbox) ---- */
+  #galeria{ max-width:none; padding: 0 0 6.5rem; background: var(--choco); }
+  .gal-wrap{ position:relative; }
+  .gal-track{
+    display:flex; gap:1.2rem;
+    overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width:none; -ms-overflow-style:none;
+    padding: 0.5rem max(1.5rem, 5vw);
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+    outline:none;
+  }
+  .gal-track::-webkit-scrollbar{ display:none; }
+  .gal-track.dragging{ cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
+  .gal-slide{ flex:0 0 auto; margin:0; height: clamp(300px, 66vh, 640px); scroll-snap-align:center; }
+  .gal-slide img{
+    height:100%; width:auto; max-width: calc(100vw - 3rem);
+    object-fit:cover; border-radius:2px;
+    user-select:none; -webkit-user-drag:none; pointer-events:none;
+    box-shadow: 0 14px 40px -18px rgba(0,0,0,0.7);
+  }
+  .gal-btn{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+    width:52px; height:52px; border-radius:50%;
+    background: rgba(36,18,7,0.62); border:1px solid rgba(241,217,138,0.55);
+    color: var(--gold-light); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; padding:0; transition: background .25s, opacity .25s, color .25s;
+    backdrop-filter: blur(4px);
+  }
+  .gal-btn svg{ width:22px; height:22px; }
+  .gal-btn:hover{ background: var(--wine); color: var(--ivory); }
+  .gal-btn:disabled{ opacity:0; pointer-events:none; }
+  .gal-prev{ left: 1.4rem; }
+  .gal-next{ right: 1.4rem; }
+  @media (max-width: 700px){
+    .gal-slide{ height: clamp(260px, 54vh, 440px); }
+    .gal-btn{ display:none; }
+    .gal-track{ gap:0.8rem; padding: 0.5rem 1rem; }
+    .gal-slide img{ max-width: calc(100vw - 2rem); }
+  }
+
+  /* ---- Efectos de entrada: movimiento lateral sutil con un poco de desenfoque ---- */
+  main{ overflow-x: clip; }
+  .js .rv:not(.in){
+    opacity:0;
+    transform: translateX(-34px);
+    filter: blur(7px);
+  }
+  .js .rv.rv-r:not(.in){ transform: translateX(34px); }
+  .js .rv.in{ animation: rvIn 0.95s cubic-bezier(.22,.7,.2,1) var(--d,0s) backwards; }
+  .js .rv.rv-r.in{ animation-name: rvInR; }
+  @keyframes rvIn{
+    from{ opacity:0; transform: translateX(-34px); filter: blur(7px); }
+    to  { opacity:1; transform: none; filter: blur(0); }
+  }
+  @keyframes rvInR{
+    from{ opacity:0; transform: translateX(34px); filter: blur(7px); }
+    to  { opacity:1; transform: none; filter: blur(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .js .rv:not(.in){ opacity:1; transform:none; filter:none; }
+    .js .rv.in{ animation:none; }
+    .video-item.unfold{ transition:none; }
+  }
+
+  /* ---- VIDEOS (light section, full-bleed) ---- */
+  #videos{ background: var(--ivory); color: var(--wine); max-width:none; padding: 0; }
+  #videos .section-inner{ max-width:1500px; margin:0 auto; padding: 1.5rem 1.5rem 7rem; }
+  #videos .eyebrow{ color: var(--gold); }
+  #videos .section-title{ color: var(--wine); }
+  #videos .intro{ color: var(--wine-dim); font-size:0.92rem; margin-bottom:2.4rem; max-width:640px; }
+
+  .video-row{
+    display:flex;
+    flex-direction:column;
+    gap: 0;
+    margin-bottom: 2.6rem;
+  }
+  .video-item{ display:grid; grid-template-rows: 1fr; }
+  .video-clip{ min-height:0; overflow:hidden; }
+  .video-pad{ padding-top: 1.4rem; }
+  .video-item:first-child .video-pad{ padding-top: 0; }
+  /* despliegue hacia abajo al tocar "Ver más videos" */
+  .video-item.unfold{
+    grid-template-rows: 0fr;
+    opacity:0;
+    transform: translateY(-26px);
+    filter: blur(6px);
+    transition:
+      grid-template-rows 0.95s cubic-bezier(.22,.7,.2,1) var(--d,0s),
+      opacity 0.8s ease var(--d,0s),
+      transform 0.95s cubic-bezier(.22,.7,.2,1) var(--d,0s),
+      filter 0.8s ease var(--d,0s);
+  }
+  .video-item.unfold.open{
+    grid-template-rows: 1fr;
+    opacity:1;
+    transform:none;
+    filter:none;
+  }
+  .video-embed{
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 4px;
+    overflow:hidden;
+  }
+  .video-embed iframe{ width:100%; height:100%; border:0; display:block; }
+  .video-frame{
+    position:relative;
+    aspect-ratio: 16/9;
+    width:100%;
+    border-radius: 6px;
+    overflow:hidden;
+    background: #d8cdb4;
+    cursor:pointer;
+  }
+  .video-frame img{ width:100%; height:100%; object-fit:cover; }
+  .video-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-frame .play{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width: 64px; height:64px;
+    border-radius:50%;
+    background: rgba(74,36,48,0.55);
+    border: 1.5px solid var(--gold-light);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--gold-light);
+  }
+  .video-frame .play svg{ width:20px; height:20px; margin-left:3px; }
+  .video-title{
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    color: var(--wine);
+  }
+
+  .more-row{
+    display:grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items:center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .ver-mas-btn{
+    grid-column: 2;
+    justify-self:center;
+    display:flex; align-items:center; gap:0.6rem;
+    background:none; border:none; cursor:pointer;
+    color: var(--wine);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .ver-mas-btn .arrow{
+    width: 30px; height:30px;
+    display:flex; align-items:center; justify-content:center;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .ver-mas-btn .arrow svg{ width:18px; height:18px; color:var(--gold); }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(4px);} }
+  .yt-channel-link{
+    grid-column: 3;
+    justify-self:end;
+    margin-right: 2.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wine-dim);
+    border-bottom: 1px solid var(--wine-dim);
+    padding-bottom: 2px;
+  }
+  .yt-channel-link:hover{ color: var(--wine); border-color: var(--wine); }
+  @media (max-width: 700px){
+    .more-row{ grid-template-columns: 1fr; justify-items:center; gap:1.4rem; }
+    .yt-channel-link{ grid-column:1; justify-self:center; margin-right:0; }
+  }
+
+  /* ---- CTA divider ---- */
+  .cta-divider{
+    background: var(--ivory);
+    color: var(--wine);
+    text-align:center;
+    padding: 3.2rem 1.5rem;
+  }
+  .cta-box{
+    display:inline-block;
+    background: linear-gradient(135deg, var(--wine-dim) 0%, var(--wine) 55%, #5a2419 100%);
+    padding: 2.6rem 5rem;
+  }
+  .cta-link{
+    display:inline-block;
+    font-family:'Montserrat', sans-serif;
+    font-weight:500;
+    font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    transition: opacity 0.25s ease;
+  }
+  .cta-link:hover{ opacity:0.8; }
+  .cta-link .arrow-right{ display:inline-block; margin-left:0.3em; transition: transform 0.25s ease; }
+  .cta-link:hover .arrow-right{ transform: translateX(4px); }
+
+  /* ---- MUSICA (Tango Austral, dark section) ---- */
+  #musica{ background: var(--choco); color: var(--ivory); max-width:none; padding:0; }
+  #musica .musica-head{ max-width:1200px; margin:0 auto; padding: 7rem 1.5rem 0; }
+  #musica .section-title{ color: var(--ivory); }
+  .musica-grid{
+    margin-top: 2.6rem;
+    padding: 0 0 7rem;
+    display:grid;
+    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+  .musica-banner-col{
+    padding-left:0; position:relative;
+    /* halo exterior: del negro de la foto hacia el marrón del fondo */
+    box-shadow: 0 0 110px 46px #000;
+  }
+  .musica-banner-col img{ width:100%; height:auto; display:block; }
+  /* negro por delante de la foto, tapando los bordes para que se disuelva en el fondo */
+  .musica-banner-col::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.75) 10%, rgba(0,0,0,0) 32%),
+      linear-gradient(to top,    #000 0%, rgba(0,0,0,0.75) 9%,  rgba(0,0,0,0) 26%),
+      linear-gradient(to left,   #000 0%, rgba(0,0,0,0.75) 7%,  rgba(0,0,0,0) 22%);
+  }
+  #musica .musica-head{ position:relative; z-index:1; }
+  #musica .musica-body{ position:relative; z-index:1; }
+  .musica-body{ text-align:center; padding-right:0; max-width:560px; margin:0 auto; }
+  .musica-body .duo-sub{ font-family:'Montserrat', sans-serif; font-weight:400; font-size:1.25rem; color:var(--ivory); margin-bottom:1.6rem; }
+  .social-row{ display:flex; justify-content:center; gap:1.3rem; margin-bottom:2rem; }
+  .social-row a{
+    width:40px; height:40px;
+    border-radius:50%;
+    border: 1px solid var(--wine);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--wine);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .social-row a:hover{ background: var(--wine); color: var(--ivory); }
+  .social-row svg{ width:17px; height:17px; }
+  .musica-more{
+    display:inline-block;
+    font-size:0.8rem; letter-spacing:0.15em; text-transform:uppercase;
+    color: var(--ivory);
+    border-bottom:1px solid var(--ivory-dim);
+    padding-bottom:3px;
+    margin-bottom: 2.4rem;
+  }
+  .musica-more b, .musica-more strong{ font-weight:700; }
+  .musica-video{ width:100%; }
+  @media (max-width: 860px){
+    .musica-grid{ grid-template-columns: 1fr; }
+    .musica-banner-col{ padding-left:0; }
+    .musica-body{ text-align:center; padding: 0 1.5rem; max-width:none; }
+    .social-row{ justify-content:center; }
+  }
+
+  /* ---- CONTACTO (light section) ---- */
+  #contact{ background: var(--ivory); color: var(--wine); max-width:none; padding:0; }
+  #contact .section-inner{ max-width:1200px; margin:0 auto; padding: 5.5rem 1.5rem 7rem; }
+  #contact .eyebrow{ color: var(--gold); }
+  #contact .section-title{ color: var(--wine); margin-bottom:0.6rem; }
+  #contact .lead{ color: var(--wine-dim); font-size:0.95rem; margin-bottom: 3rem; font-family:'Montserrat', sans-serif; font-weight:400; }
+
+  .contact-layout{
+    display:grid;
+    grid-template-columns: 1.5fr 0.6fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .pill-row{
+    display:flex; flex-wrap:wrap; gap:0.8rem;
+    margin-bottom: 2.2rem;
+  }
+  .pill-row input{ position:absolute; opacity:0; width:0; height:0; }
+  .pill-row label{
+    display:inline-block;
+    padding: 0.7rem 1.3rem;
+    border: 1px solid var(--line-wine);
+    border-radius: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor:pointer;
+    color: var(--wine-dim);
+    transition: all 0.25s ease;
+  }
+  .pill-row input:checked + label{
+    background: var(--wine);
+    border-color: var(--wine);
+    color: var(--ivory);
+  }
+  .field{ margin-bottom: 1.8rem; }
+  .field label{
+    display:block;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--wine-dim);
+    margin-bottom: 0.5rem;
+  }
+  .field input, .field textarea{
+    width:100%;
+    border:none;
+    border-bottom: 1px solid var(--line-wine);
+    background: transparent;
+    padding: 0.5rem 0.1rem;
+    font-family:'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: var(--wine);
+    outline:none;
+  }
+  .field input:focus, .field textarea:focus{ border-bottom-color: var(--wine); }
+  .field textarea{ resize:vertical; min-height: 80px; }
+  .submit-btn{
+    margin-top: 0.8rem;
+    padding: 0.9rem 2.6rem;
+    background: var(--wine);
+    color: var(--ivory);
+    border: none;
+    border-radius: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor:pointer;
+    transition: opacity 0.25s ease;
+  }
+  .submit-btn:hover{ opacity:0.85; }
+
+  .contact-side{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap: 1.6rem;
+  }
+  .contact-side a{
+    width:56px; height:56px;
+    border-radius:50%;
+    border: 1px solid var(--wine);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--wine);
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .contact-side a:hover{ background: var(--wine); color: var(--ivory); }
+  .contact-side svg{ width:22px; height:22px; }
+
+  @media (max-width: 860px){
+    .contact-layout{ grid-template-columns: 1fr; }
+    .contact-side{ flex-direction:row; margin-top:1rem; }
+  }
+
+  footer{
+    background: var(--choco);
+    padding: 3rem 1.5rem 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
+    row-gap: 0.6rem;
+    max-width:1200px; margin: 0 auto;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+  }
+  .footer-grid a:hover{ color: var(--gold-light); }
+  .footer-grid > *:nth-child(3n+1){ text-align:left; }
+  .footer-grid > *:nth-child(3n+2){ text-align:center; }
+  .footer-grid > *:nth-child(3n+3){ text-align:right; }
+  .footer-grid .copyright,
+  .footer-grid .footer-credit{
+    text-transform:none;
+    letter-spacing:0.04em;
+    font-size:0.68rem;
+    opacity:0.7;
+  }
+  .footer-grid .footer-credit a{ text-decoration: underline; }
+
+  @media (max-width: 560px){
+    .footer-grid{ grid-template-columns: 1fr; justify-items:center; text-align:center; }
+    .footer-grid > *:nth-child(3n+1),
+    .footer-grid > *:nth-child(3n+2),
+    .footer-grid > *:nth-child(3n+3){ text-align:center; }
+  }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-bar" id="navBar">
+      <div class="nav-item">
+        <a href="https://www.youtube.com/@florenciarocca?sub_confirmation=1" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+          <span class="m-label">YouTube</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="mailto:florenciapianist@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
+          <span class="m-label">Email</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="https://wa.me/5492214093661" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
+          <span class="m-label">WhatsApp</span>
+        </a>
+      </div>
+      <div class="nav-item text-link">
+        <a href="#bio" aria-label="Bio" data-i18n-aria="nav_bio">
+          <span class="nav-text" data-i18n="nav_bio">Bio</span>
+        </a>
+      </div>
+      <div class="nav-item text-link">
+        <a href="#musica" aria-label="Mi Música" data-i18n-aria="nav_music">
+          <span class="nav-text" data-i18n="nav_music">Mi Música</span>
+        </a>
+      </div>
+      <div class="nav-item text-link">
+        <a href="https://sheetmusic.florenciarocca.com" target="_blank" rel="noopener" aria-label="Partituras" data-i18n-aria="nav_sheets">
+          <span class="nav-text" data-i18n="nav_sheets">Partituras</span>
+        </a>
+      </div>
+    </div>
+
+    <button class="note-toggle" id="noteToggle" aria-label="Abrir menú" data-i18n-aria="open_menu">
+      <span class="note-char">♪</span>
+    </button>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-label="Español">ES</button><span class="sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-bg" aria-hidden="true"></div>
+
+<header class="hero">
+  <h1>Florencia Rocca</h1>
+  <div class="hairline"></div>
+  <div class="sub" data-i18n="hero_sub">PIANISTA</div>
+</header>
+
+<main>
+
+  <section id="bio">
+    <div class="bio-grid2">
+      <div class="bio-sticky"></div>
+      <div class="bio-text-col">
+        <h2>BIO</h2>
+        <p data-i18n-html="bio1">Hola :) Soy Flor y así empezó mi recorrido con la música: estudié en el Conservatorio de Música Gilardo Gilardi desde mis 11 años de edad y egresé con los títulos de Instrumentista Superior - Orientación Piano y Profesora en Música. En paralelo a este instituto, en el que adquirí el dominio sobre la música académica, además de iniciación al Jazz, Tango, Música Contemporánea, e improvisación, mantuve el hábito de tocar de oído otros estilos populares y música de películas, un poco por gusto propio y otro porque formaba parte de bandas que lo requerían. Con estos grupos, empecé a tocar en escenarios grandes y en medios y programas de TV a los 16 años, además de dar conciertos de música clásica y de música de cámara.</p>
+        <p data-i18n-html="bio2">Habiendo terminado mis estudios en diciembre del 2018, hice mi primer viaje laboral internacional en enero del 2019, con destino a Emiratos Árabes Unidos. El Emirates Palace fue el primer gran hotel de lujo en el que trabajé como pianista residente, donde comencé a poner en práctica el armado de un repertorio muy variado, flexible y versátil: tocaba mis versiones de canciones conocidas internacionalmente y obras académicas en el lobby y de noche tocaba música latina y jazz a dúo con una saxofonista y cantante. Acá fue donde empecé a desarrollar las habilidades que menos solemos aprender en institutos tradicionales: tocar una canción de oído tras escucharla, improvisando un arreglo relativamente complejo y adaptado al formato y género requeridos por la ocasión. Luego del pánico inicial y de finalmente encontrar mi método para poder hacer esto a diario, encontré una gran satisfacción en este estilo de vida y de desempeño como músico <em>entertainer</em> y decidí continuar con otros contratos en distintos hoteles de lujo y eventos privados internacionales.</p>
+        <p data-i18n-html="bio3">Luego de volver a Argentina en el 2021 y de trabajar como pianista acompañante en el Teatro Argentino, además de componer arreglos de música árabe, clásica y pop para otros músicos de distintos países, volví a viajar para tocar pero, ahora, a cruceros, como pianista residente y directora musical.</p>
+        <p data-i18n-html="bio4">Siempre me gustó tocar música que me resultara emocionante y desafiante, por lo que elegí repertorio con mucho virtuosismo, principalmente música clásica del Romanticismo e Impresionismo, y canciones que me inspiraran a arreglar versiones en distintos géneros y estilos.</p>
+        <p data-i18n-html="bio5">Actualmente, resido en Argentina y conformo un dúo de Tango y Folklore, “<a class="bio-tango" href="https://tangoaustral.com" target="_blank" rel="noopener">Tango Austral</a>”, junto a mi esposo, Lautaro Carreras, en guitarra, bandoneón y voz. Si querés música para tu evento, tomar clases de piano/teoría musical o perfeccionarte para trabajar en hotelería, <a class="bio-link" href="#contact">contactame :)</a> Si querés <a class="bio-link" href="https://sheetmusic.florenciarocca.com" target="_blank" rel="noopener">arreglos o partituras, tocá acá.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" aria-label="Fotos de actuaciones" data-i18n-aria="gal_section">
+    <div class="gal-wrap">
+      <button class="gal-btn gal-prev" type="button" aria-label="Foto anterior" data-i18n-aria="gal_prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="gal-track" tabindex="0" role="region" aria-label="Galería de fotos, desplazable" data-i18n-aria="gal_track">
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-01.jpg" alt="Florencia Rocca tocando el piano en un escenario" draggable="false" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-02.jpg" alt="Escena de un programa de televisión con piano" draggable="false" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-03.jpg" alt="Florencia Rocca al piano en el lobby de un hotel de lujo" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-04.jpg" alt="Florencia Rocca al piano en el gran lobby del Emirates Palace" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-05.jpg" alt="Florencia Rocca sonriendo al piano en un bar de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-06.jpg" alt="Florencia Rocca frente al Walt Disney Theatre de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-07.jpg" alt="Florencia Rocca al piano junto a una violinista en un lounge de crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-08.jpg" alt="Florencia Rocca con músicos y artistas en el escenario de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-09.jpg" alt="Florencia Rocca al piano en el Emirates Palace, Abu Dhabi" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-10.jpg" alt="Florencia Rocca al piano con vista al mar en un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-11.jpg" alt="Florencia Rocca sonriendo al piano con micrófono" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-12.jpg" alt="Florencia Rocca tocando de noche en un hotel" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-13.jpg" alt="Florencia Rocca al piano en un elegante lounge de hotel" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-14.jpg" alt="Florencia Rocca tocando teclados con banda en vivo" draggable="false" loading="lazy" decoding="async"></figure>
+      </div>
+      <button class="gal-btn gal-next" type="button" aria-label="Foto siguiente" data-i18n-aria="gal_next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="section-inner">
+      <div class="video-row" id="videoRow"></div>
+
+      <div class="more-row">
+        <button class="ver-mas-btn" id="verMasBtn">
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
+          <span data-i18n="more_videos">Ver más videos</span>
+        </button>
+        <a class="yt-channel-link" href="https://www.youtube.com/@florenciarocca?sub_confirmation=1" target="_blank" rel="noopener" data-i18n="yt_link">Ver en YouTube ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-divider">
+    <div class="cta-box">
+      <a class="cta-link" href="https://sheetmusic.florenciarocca.com" target="_blank" rel="noopener"><span data-i18n="cta">Conseguí las partituras y arreglos acá</span> <span class="arrow-right">→</span></a>
+    </div>
+  </div>
+
+  <section id="musica">
+    <div class="musica-head">
+      <h2 class="section-title" data-i18n="music_title">MI MÚSICA</h2>
+    </div>
+    <div class="musica-grid">
+      <div class="musica-banner-col">
+        <img src="https://img.florenciarocca.com/tango-austral-banner.jpg" alt="Dúo Tango Austral en vivo" data-i18n-alt="banner_alt">
+      </div>
+      <div class="musica-body">
+        <div class="duo-sub" data-i18n="duo_sub">Dúo de Tango y Folklore</div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/tangoaustral" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@TangoAustral" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>
+          </a>
+          <a href="#" aria-label="Spotify" title="Spotify — pendiente de link">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.2-2.7c-.2.4-.7.5-1.1.3-2.9-1.8-7.3-2.3-10.7-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.9-1.2 8.7-.6 12 1.4.4.2.5.7.3 1zm.1-2.8C14.3 9 7.8 8.8 4.8 9.7c-.5.2-1-.2-1.1-.6-.2-.5.2-1 .6-1.1 3.5-1.1 10.5-.9 14.1 1.2.4.3.6.9.3 1.3-.3.4-.9.5-1.3.3z"/></svg>
+          </a>
+          <a href="https://tangoaustral.com" target="_blank" rel="noopener" aria-label="Sitio oficial" data-i18n-aria="official_site">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+          </a>
+        </div>
+        <a class="musica-more" href="https://tangoaustral.com" target="_blank" rel="noopener" data-i18n-html="more_about">Ver más sobre <b>Tango Austral</b></a>
+        <div class="musica-video">
+          <div class="video-frame" data-ytid="EZkUsmnOQF8">
+            <img loading="lazy" src="https://img.youtube.com/vi/EZkUsmnOQF8/hqdefault.jpg" alt="Quejas de bandoneón — Tango live">
+            <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-inner">
+      <h2 class="section-title" data-i18n="contact_title">CONTACTO</h2>
+      <p class="lead" data-i18n="lead">¿Qué estás buscando? Hablemos :)</p>
+
+      <div class="contact-layout">
+        <form id="contactForm">
+          <div class="pill-row" id="pillRow">
+            <input type="radio" name="tipo" id="tipo1" value="Clases de Piano/Música" required>
+            <label for="tipo1" data-i18n="pill1">Clases de Piano/Música</label>
+
+            <input type="radio" name="tipo" id="tipo2" value="Música en vivo para mi evento">
+            <label for="tipo2" data-i18n="pill2">Música en vivo para mi evento</label>
+
+            <input type="radio" name="tipo" id="tipo3" value="Sesionista">
+            <label for="tipo3" data-i18n="pill3">Sesionista</label>
+
+            <input type="radio" name="tipo" id="tipo4" value="Otra consulta">
+            <label for="tipo4" data-i18n="pill4">Otra consulta</label>
+          </div>
+
+          <div class="field">
+            <label for="f-nombre" data-i18n="f_name">Nombre</label>
+            <input type="text" id="f-nombre" name="nombre" required>
+          </div>
+          <div class="field">
+            <label for="f-contacto" data-i18n="f_contact">WhatsApp o email de contacto</label>
+            <input type="text" id="f-contacto" name="contacto" required>
+          </div>
+          <div class="field">
+            <label for="f-mensaje" data-i18n="f_msg">Mensaje</label>
+            <textarea id="f-mensaje" name="mensaje" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" data-i18n="f_send">Enviar consulta</button>
+        </form>
+
+        <div class="contact-side">
+          <a href="https://wa.me/5492214093661?text=Consulta%20desde%20sitio%20web%3A%20" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>
+          </a>
+          <a href="mailto:florenciapianist@gmail.com?body=Consulta%20desde%20sitio%20web%3A%20" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <span>Florencia Rocca</span>
+      <a href="https://sheetmusic.florenciarocca.com" target="_blank" rel="noopener" data-i18n="nav_sheets">Partituras</a>
+      <a href="https://tangoaustral.com" target="_blank" rel="noopener" data-i18n="nav_music">Mi Música</a>
+      <span class="copyright" data-i18n="copyright">© 2026 — Todos los derechos reservados</span>
+      <span class="footer-credit" data-i18n-html="credit">Sitio web creado por <a href="https://beprestance.com" target="_blank" rel="noopener">bePrestance</a></span>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // ---- NAV ----
+  const navBar = document.getElementById('navBar');
+  const noteToggle = document.getElementById('noteToggle');
+  noteToggle.addEventListener('click', () => navBar.classList.toggle('open'));
+  document.querySelectorAll('.nav-item a').forEach(a => {
+    a.addEventListener('click', () => navBar.classList.remove('open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (navBar.classList.contains('open') && !navBar.contains(e.target) && !noteToggle.contains(e.target)) {
+      navBar.classList.remove('open');
+    }
+  });
+
+  // ---- NAV ICON COLOR OVER LIGHT (ivory) SECTIONS ----
+  (function(){
+    const navEl = document.getElementById('nav');
+    const navHeight = 84;
+    const lightSections = document.querySelectorAll('#videos, .cta-divider, #contact');
+    const state = new Map();
+    const update = () => {
+      const anyLight = Array.from(state.values()).some(Boolean);
+      navEl.classList.toggle('nav-on-light', anyLight);
+    };
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => state.set(e.target, e.isIntersecting));
+      update();
+    }, { threshold: 0, rootMargin: `0px 0px -${Math.max(window.innerHeight - navHeight, 0)}px 0px` });
+    lightSections.forEach(s => obs.observe(s));
+  })();
+
+  // ---- VIDEOS ----
+  const VIDEOS = [
+    ["sFC0T-g3m5E", "La Cumparsita - Arr. Pablo Estigarribia"],
+    ["r4HiIsMvHnY", "\"Un suspiro\", Liszt - Piano, Emirates Palace"],
+    ["ZVrnuMbCtsw", "FAIROUZ \"Ya ana, ya ana\" (Piano Solo Version + Sheet Music) يا أنا يا أنا - فيروز"],
+    ["pcjwp3htQFo", "FAIROUZ - Nassam Alayna El Hawa (Piano Solo + Sheet Music) فيروز - نسّم علينا الهوى"],
+    ["IAoRzpF5gPo", "Chopin - Nocturne C#m"],
+    ["SLEmvgvYilI", "Balada No. 1 (Chopin) - Emirates Palace"],
+    ["x50X7XFbLZM", "Prelude Gm - Rachmaninov"],
+    ["BDZAbMST_Bg", "C. Debussy - \"Pagodes\", Estampes"],
+    ["-1btRtYYEhw", "C. Bolling - Sonata two pianos, I Mov."],
+    ["AFKl80MnsTs", "\"Great Fairy's Fountain\" - Piano & Paraguayan Harp Cover (Ruh Duo)"],
+    ["bpcG5D3KlNc", "\"Clair de Lune\" - Debussy"],
+    ["25YauyW_7A4", "\"Schindler's List\" Theme - John Williams (Violin & Piano)"],
+    ["ZOvObyYQSBE", "ENTA OMRI - Umm Kulthum انت عمري - أم كلثوم (Piano Version + Sheet music)"],
+    ["TeWiTL79W8U", "AHWAK - Abdel Halim Hafez أهواك - عبدالحليم حافظ (Piano Version + Sheet Music)"],
+    ["QOlZHnHxORo", "Tum Hi Ho (Piano Cover + Sheet Music) - \"Aashiqui 2\" Movie Song तुम ही हो - आशिकी 2"],
+    ["xn0r95BJsuo", "Mozart - Fantasia C minor K 475"],
+    ["gj-ym3fmsRM", "SHAPE OF YOU - Ed Sheeran, Violin Piano Drums Cover (HD)"],
+    ["UV1YmrpST-Q", "\"Escualo\" - Astor Piazzolla, Violin & Piano"],
+    ["j_YLBBmBHQ4", "\"Stay with me\" - Miki Matsubara (Violin & Piano) 真夜中のドア - 松原みき"],
+    ["g8SQGOMSOmA", "Liszt, Liebestraum No. 3 - Love Dream"],
+    ["-wXToQga1mQ", "Invierno porteño - Astor Piazzolla (Piano)"],
+    ["TtVGcfkOziM", "J. Brahms - Sonata Op. 100 N° 2 - III Mov."]
+  ];
+
+  const videoRow = document.getElementById('videoRow');
+  const verMasBtn = document.getElementById('verMasBtn');
+  let shown = 0;
+  const STEP = 2;
+
+  function playVideo(frame, id){
+    frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="accelerate-compute; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  }
+
+  function renderMore(animate){
+    const next = VIDEOS.slice(shown, shown + STEP);
+    const added = [];
+    next.forEach(([id, title], i) => {
+      const item = document.createElement('div');
+      item.className = 'video-item' + (animate ? ' unfold' : '');
+      if (animate) item.style.setProperty('--d', (i * 0.4) + 's');
+      item.innerHTML = `
+        <div class="video-clip"><div class="video-pad">
+          <div class="video-embed">
+            <iframe src="https://www.youtube.com/embed/${id}" title="${title}" ${animate ? '' : 'loading="lazy" '}allow="accelerate-compute; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div></div>
+      `;
+      videoRow.appendChild(item);
+      added.push(item);
+    });
+    if (animate){
+      void videoRow.offsetHeight; // fuerza el estado inicial antes de animar
+      requestAnimationFrame(() => requestAnimationFrame(() => added.forEach(el => el.classList.add('open'))));
+    }
+    shown += next.length;
+    if (shown >= VIDEOS.length){
+      verMasBtn.style.display = 'none';
+    }
+  }
+  renderMore(false);
+  verMasBtn.addEventListener('click', () => renderMore(true));
+
+  // Música section single embed click
+  document.querySelectorAll('#musica .video-frame').forEach(frame => {
+    frame.addEventListener('click', function(){
+      playVideo(this, this.dataset.ytid);
+    });
+  });
+
+  // ---- CONTACT FORM ----
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = e.target;
+    const tipoEl = form.querySelector('input[name="tipo"]:checked');
+    if (!tipoEl){ alert(I18N.t('alert_choose')); return; }
+    const tipo = tipoEl.value;
+    const nombre = form.nombre.value.trim();
+    const contacto = form.contacto.value.trim();
+    const mensaje = form.mensaje.value.trim();
+    if (!nombre || !contacto || !mensaje){ return; }
+    const body = `Tipo de consulta: ${tipo}\nIdioma del sitio: ${I18N.lang.toUpperCase()}\nNombre: ${nombre}\nWhatsApp/Email: ${contacto}\n\nMensaje:\n${mensaje}`;
+    const mailto = `mailto:florenciapianist@gmail.com?subject=${encodeURIComponent('NUEVA CONSULTA DESDE TU SITIO')}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
+  // ---- Galería: tira desplazable con flechas y arrastre (sin lightbox) ----
+  (function(){
+    const track = document.querySelector('.gal-track');
+    if(!track) return;
+    const slides = Array.from(track.children);
+    const prev = document.querySelector('.gal-prev');
+    const next = document.querySelector('.gal-next');
+    function current(){
+      const c = track.scrollLeft + track.clientWidth/2;
+      let best = 0, bd = Infinity;
+      slides.forEach((sl,i)=>{
+        const d = Math.abs(sl.offsetLeft + sl.offsetWidth/2 - c);
+        if(d < bd){ bd = d; best = i; }
+      });
+      return best;
+    }
+    function goTo(i){
+      i = Math.max(0, Math.min(slides.length-1, i));
+      const sl = slides[i];
+      track.scrollTo({ left: sl.offsetLeft - (track.clientWidth - sl.offsetWidth)/2, behavior:'smooth' });
+    }
+    function update(){
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener('click', ()=> goTo(current()-1));
+    next.addEventListener('click', ()=> goTo(current()+1));
+    track.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    // arrastrar con el mouse
+    let down=false, sx=0, sl0=0;
+    track.addEventListener('pointerdown', e=>{
+      if(e.pointerType !== 'mouse') return;
+      down=true; sx=e.clientX; sl0=track.scrollLeft;
+      track.classList.add('dragging');
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', e=>{
+      if(!down) return;
+      track.scrollLeft = sl0 - (e.clientX - sx);
+    });
+    function end(e){
+      if(!down) return;
+      down=false; track.classList.remove('dragging');
+      goTo(current());
+    }
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    update();
+  })();
+  // ---- Efectos de entrada (lateral + desenfoque sutil) ----
+  (function(){
+    const groups = [
+      // [selector, dirección, separación entre elementos (s), demora inicial (s)]
+      ['.hero h1', 'l', 0, 0.15],
+      ['.hero .sub', 'l', 0, 0.4],
+      ['.hero .hairline', 'l', 0, 0.6],
+      ['.note-toggle', 'r', 0, 0.8],
+      ['#bio h2', 'r', 0, 0],
+      ['.bio-text-col p', 'r', 0.12, 0.1],
+      ['.gal-wrap', 'l', 0, 0],
+      ['#videos .video-item', 'l', 0.15, 0],
+      ['.more-row', 'l', 0, 0.1],
+      ['.cta-box', 'l', 0, 0],
+      ['#musica .section-title', 'l', 0, 0],
+      ['.musica-banner-col', 'l', 0, 0],
+      ['.musica-body > *', 'r', 0.12, 0.1],
+      ['#contact .section-title', 'l', 0, 0],
+      ['#contact .lead', 'l', 0, 0.1],
+      ['#contact .pill-row', 'l', 0, 0],
+      ['#contact .field', 'l', 0.12, 0.05],
+      ['#contact .submit-btn', 'l', 0, 0.1],
+      ['.contact-side a', 'r', 0.15, 0.1],
+      ['.footer-grid > *', 'l', 0.12, 0]
+    ];
+    const targets = [];
+    groups.forEach(([sel, dir, step, base]) => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        el.classList.add('rv');
+        if (dir === 'r') el.classList.add('rv-r');
+        el.style.setProperty('--d', (base + i * step).toFixed(2) + 's');
+        targets.push(el);
+      });
+    });
+    // pie de página: tercera columna entra desde la derecha
+    document.querySelectorAll('.footer-grid > *:nth-child(3n+3)').forEach(el => el.classList.add('rv-r'));
+
+    if (!('IntersectionObserver' in window)){
+      targets.forEach(el => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    // el pie de página está pegado al final: se observa sin margen inferior
+    const ioFoot = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          ioFoot.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0 });
+    targets.forEach(el => (el.closest('footer') ? ioFoot : io).observe(el));
+  })();
+  // ---- Idioma: ES / EN (detecta el idioma del navegador; se puede cambiar con el selector) ----
+  const I18N = (function(){
+    const EN = {
+      nav_bio: 'Bio', nav_music: 'My Music', nav_sheets: 'Sheet Music',
+      open_menu: 'Open menu',
+      hero_sub: 'PIANIST',
+      bio1: 'Hi :) I\u2019m Flor, and this is how my journey with music began: I studied at the Gilardo Gilardi Conservatory of Music from the age of 11 and graduated with degrees as Senior Instrumentalist \u2013 Piano, and Music Teacher. Alongside this institute, where I learned the mastery of academic music, as well as an introduction to Jazz, Tango, Contemporary Music and improvisation, I always kept the habit of playing other popular styles and film music by ear, partly out of my own taste and partly because I was playing in bands that required it. With these groups, I began playing on big stages and on media and TV programs at the age of 16, as well as giving classical and chamber music concerts.',
+      bio2: 'After finishing my studies in December 2018, I took my first international work trip in January 2019, to the United Arab Emirates. The Emirates Palace was the first grand luxury hotel where I worked as resident pianist, and where I began putting together a very varied, flexible and versatile repertoire: I played my own versions of internationally known songs and classical pieces in the lobby, and at night I played Latin music and jazz as a duo with a saxophonist and singer. This is where I started to develop the skills we are least likely to learn at traditional institutes: playing a song by ear, improvising a relatively complex arrangement adapted to fit the format and genre of the venue. After the initial panic, and once I finally found my method for doing this daily, I found great satisfaction in this lifestyle and performing as an <em>entertainer</em> musician, and I decided to continue with other contracts at various luxury hotels and international private events.',
+      bio3: 'After returning to Argentina in 2021 and working as an accompanist pianist at the Teatro Argentino, as well as composing arrangements of Arabic, classical and pop music for other musicians in different countries, I went back to traveling to play, but this time on cruise ships, as resident pianist and music director.',
+      bio4: 'I\u2019ve always loved playing music that I find exciting and challenging, so I\u2019ve always chosen repertoire with a lot of virtuosity, mainly classical music from the Romantic and Impressionist periods, and songs that inspire me to arrange versions in different genres and styles.',
+      bio5: 'Currently, I live in Argentina and I\u2019m part of Tango and Argentine Folklore duo \u201c<a class="bio-tango" href="https://tangoaustral.com" target="_blank" rel="noopener">Tango Austral</a>\u201d with my husband, Lautaro Carreras, on guitar, bandoneon and vocals. If you want live music for your event, to take piano/music theory lessons, or to sharpen your skills to work in the entertainment field, <a class="bio-link" href="#contact">contact me :)</a> If you want <a class="bio-link" href="https://sheetmusic.florenciarocca.com" target="_blank" rel="noopener">arrangements or sheet music, click here.</a>',
+      gal_section: 'Performance photos', gal_prev: 'Previous photo', gal_next: 'Next photo',
+      gal_track: 'Photo gallery, scrollable',
+      more_videos: 'See more videos', yt_link: 'Watch on YouTube \u2197',
+      cta: 'Get the sheet music and arrangements here',
+      music_title: 'MY MUSIC',
+      banner_alt: 'Tango Austral duo performing live',
+      duo_sub: 'Tango & Folklore Music Duo',
+      official_site: 'Official website',
+      more_about: 'See more about <b>Tango Austral</b>',
+      contact_title: 'CONTACT',
+      lead: 'What are you looking for? Let\u2019s talk :)',
+      pill1: 'Piano / Music lessons', pill2: 'Live music for my event',
+      pill3: 'Session musician', pill4: 'Other inquiry',
+      f_name: 'Name', f_contact: 'WhatsApp or email', f_msg: 'Message',
+      f_send: 'Send inquiry',
+      copyright: '\u00a9 2026 \u2014 All rights reserved',
+      credit: 'Website created by <a href="https://beprestance.com" target="_blank" rel="noopener">bePrestance</a>',
+      alert_choose: 'Please choose an inquiry type.',
+      doc_title: 'Florencia Rocca \u2014 Pianist',
+      doc_desc: 'Florencia Rocca, pianist. Portfolio, biography, the Tango Austral project and original sheet music.'
+    };
+    const GAL_ALT_EN = [
+      'Florencia Rocca playing the piano on stage',
+      'Television show scene with a piano',
+      'Florencia Rocca at the piano in a luxury hotel lobby, shared by the hotel on Instagram',
+      'Florencia Rocca at the piano in the grand lobby of the Emirates Palace',
+      'Florencia Rocca smiling at the piano in a cruise ship bar',
+      'Florencia Rocca in front of the Walt Disney Theatre on a cruise ship',
+      'Florencia Rocca at the piano with a violinist in a cruise ship lounge',
+      'Florencia Rocca with musicians and performers on a cruise ship stage',
+      'Florencia Rocca at the piano in the Emirates Palace, Abu Dhabi',
+      'Florencia Rocca at the piano with a view of the sea on a cruise ship',
+      'Florencia Rocca smiling at the piano with a microphone',
+      'Florencia Rocca playing at night in a hotel',
+      'Florencia Rocca at the piano in an elegant hotel lounge',
+      'Florencia Rocca playing keyboards with a live band'
+    ];
+    const docDescEl = document.querySelector('meta[name="description"]');
+    // guardar los textos originales (español) para poder volver
+    const ES = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { ES[el.dataset.i18n + '|t'] = ES[el.dataset.i18n + '|t'] ?? el.textContent; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { ES[el.dataset.i18nHtml + '|h'] = ES[el.dataset.i18nHtml + '|h'] ?? el.innerHTML; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { ES[el.dataset.i18nAria + '|a'] = ES[el.dataset.i18nAria + '|a'] ?? el.getAttribute('aria-label'); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { ES[el.dataset.i18nAlt + '|alt'] = ES[el.dataset.i18nAlt + '|alt'] ?? el.getAttribute('alt'); });
+    const galImgs = Array.from(document.querySelectorAll('.gal-slide img'));
+    const galES = galImgs.map(i => i.getAttribute('alt'));
+    const titleES = document.title, descES = docDescEl ? docDescEl.content : '';
+    ES.alert_choose = 'Por favor, elegí una opción de consulta.';
+    let lang = 'es';
+
+    function detect(){
+      try{
+        const saved = localStorage.getItem('fr_lang');
+        if (saved === 'es' || saved === 'en') return saved;
+      }catch(e){}
+      const l = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+      return String(l).toLowerCase().startsWith('es') ? 'es' : 'en';
+    }
+    function apply(l){
+      lang = l;
+      const en = l === 'en';
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = en ? EN[el.dataset.i18n] : ES[el.dataset.i18n + '|t']; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = en ? EN[el.dataset.i18nHtml] : ES[el.dataset.i18nHtml + '|h']; });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', en ? EN[el.dataset.i18nAria] : ES[el.dataset.i18nAria + '|a']); });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', en ? EN[el.dataset.i18nAlt] : ES[el.dataset.i18nAlt + '|alt']); });
+      galImgs.forEach((img, i) => img.setAttribute('alt', en ? GAL_ALT_EN[i] : galES[i]));
+      document.title = en ? EN.doc_title : titleES;
+      if (docDescEl) docDescEl.content = en ? EN.doc_desc : descES;
+      document.querySelectorAll('.lang-switch button').forEach(b => {
+        const on = b.dataset.lang === l;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('.lang-switch button').forEach(b => {
+      b.addEventListener('click', () => {
+        apply(b.dataset.lang);
+        try{ localStorage.setItem('fr_lang', b.dataset.lang); }catch(e){}
+      });
+    });
+    apply(detect());
+    return { t: k => (lang === 'en' ? EN[k] : ES[k]) || ES[k] || '', get lang(){ return lang; } };
+  })();
+</script>
+
+</body>
+</html>
