@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Florencia Rocca — Pianista</title>
 <meta name="description" content="Florencia Rocca, pianista. Portfolio, biografía, proyecto Tango Austral y partituras originales.">
+<!-- Favicon: icono de Delapouite (game-icons.net), licencia CC BY 3.0 -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300&family=Italiana&family=Josefin+Sans:wght@200;300;400;500;600&family=Tangerine:wght@400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -131,49 +136,36 @@
   }
 
   @media (max-width: 860px){
-    .nav-inner{ justify-content:flex-end; }
-    .nav-bar{ position:relative; }
-    .nav-bar .nav-item{
-      position:absolute;
-      top: 3.6rem; right:0;
-      width: 240px !important;
-      max-width: 70vw;
-      margin:0 !important;
-      height:0;
-      opacity:0;
-      transform: translateY(-8px);
-      overflow:hidden;
-      transition: height 0.4s ease, opacity 0.35s ease, transform 0.4s ease;
-      background: #0d0b09;
+    /* corchea al centro; el menú se despliega lateralmente justo debajo de ella */
+    .nav-inner{ justify-content:center; padding: 0 1rem; }
+    .nav-bar{
+      position:absolute; top: 68px; left:50%;
+      transform: translateX(-50%);
+      padding: 0; border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: padding 0.5s cubic-bezier(.65,0,.35,1), background 0.4s ease, border-color 0.4s ease;
     }
-    .nav-bar.open .nav-item{
-      height: 46px;
-      opacity:1;
-      transform: translateY(0);
+    .nav-bar.open{
+      padding: 0.7rem 1.25rem;
+      background: rgba(13,11,9,0.84);
+      border-color: rgba(241,217,138,0.28);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px -12px rgba(0,0,0,0.7);
     }
-    .nav-bar.open .nav-item:nth-child(1){ top: 3.6rem; }
-    .nav-bar.open .nav-item:nth-child(2){ top: calc(3.6rem + 46px); }
-    .nav-bar.open .nav-item:nth-child(3){ top: calc(3.6rem + 92px); }
-    .nav-bar.open .nav-item:nth-child(4){ top: calc(3.6rem + 138px); }
-    .nav-bar.open .nav-item:nth-child(5){ top: calc(3.6rem + 184px); }
-    .nav-bar.open .nav-item:nth-child(6){ top: calc(3.6rem + 230px); }
-    .nav-item a{
-      width:100%; height:100%;
-      padding: 0 1.3rem;
-      border-radius: 14px;
-      border: 1px solid rgba(248,239,220,0.16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .nav-item .m-label{
-      display:inline-block;
-      margin-left: 0.7rem;
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .nav-text{ font-size: 0.8rem; letter-spacing: 0.1em; }
-    .nav-bar.open .nav-item.text-link{ max-width:240px; }
+    .nav-bar.open .nav-item{ margin-right: 1.15rem; }
+    .nav-bar.open .nav-item:last-child{ margin-right: 0; }
+    .nav-bar.open .nav-item.text-link{ max-width: 120px; }
+    .nav-item svg{ width:19px; height:19px; }
+    .nav-bar.open .nav-item:not(.text-link){ width: 20px; }
+    .nav-text{ font-size: 0.7rem; letter-spacing: 0.09em; }
+  }
+  @media (max-width: 400px){
+    .nav-bar.open{ padding: 0.65rem 0.95rem; }
+    .nav-bar.open .nav-item{ margin-right: 0.8rem; }
+    .nav-text{ font-size: 0.64rem; letter-spacing: 0.06em; }
+    .nav-item svg{ width:17px; height:17px; }
+    .nav-bar.open .nav-item:not(.text-link){ width: 18px; }
   }
 
   /* ---- Selector de idioma ES / EN ---- */
@@ -196,7 +188,7 @@
   .nav.nav-on-light .lang-switch{ color: var(--wine); }
   .nav.nav-on-light .lang-switch button.active{ color: var(--wine); }
   @media (max-width: 860px){
-    .lang-switch{ right: calc(2rem + 44px + 0.4rem); font-size:0.8rem; }
+    .lang-switch{ right: 1.1rem; font-size:0.8rem; }
   }
 
   /* ---------- HERO ---------- */
@@ -241,6 +233,11 @@
   }
   @media (max-width: 560px){
     .hero h1{ font-size: clamp(2.6rem, 13vw, 3.4rem); }
+  }
+  @media (max-width: 860px){
+    /* en vertical: encuadre para que se vean la persona y las teclas */
+    .hero-bg{ height:100vh; background-position: 13% center; }
+    .hero{ justify-content:flex-start; padding-top: 5.6rem; }
   }
   .hero .sub{
     margin-top: 0.7rem;
@@ -345,10 +342,23 @@
     max-width: 480px;
   }
   @media (max-width: 860px){
-    .bio-grid2{ grid-template-columns: 1fr; }
-    .bio-sticky{ position:static; height: 52vh; }
-    .bio-sticky::after{ background: linear-gradient(180deg, transparent 35%, rgba(36,18,7,0.6) 70%, var(--choco) 100%); }
-    .bio-text-col{ margin-left:0; padding: 3rem 1.5rem 4rem; min-height:auto; }
+    /* la foto queda quieta de fondo y el texto sube por encima de ella */
+    .bio-grid2{ display:block; }
+    .bio-sticky{ position:sticky; top:0; height:100vh; height:100svh; z-index:0; background-position: 38% center; }
+    .bio-sticky::after{ background: linear-gradient(180deg, rgba(20,9,3,0.55) 0, rgba(20,9,3,0) 16%, rgba(36,18,7,0) 62%, rgba(36,18,7,0.45) 100%); }
+    .bio-text-col{
+      position:relative; z-index:1;
+      margin-left:0; min-height:auto;
+      padding: 7.5rem 1.5rem 6.5rem;
+      /* película marrón traslúcida: se funde con la foto arriba y con el fondo abajo */
+      background: linear-gradient(180deg,
+        rgba(36,18,7,0) 0,
+        rgba(36,18,7,0.72) 6.5rem,
+        rgba(36,18,7,0.80) calc(100% - 11rem),
+        var(--choco) 100%);
+      -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    }
+    .bio-text-col p{ color: rgba(246,243,236,0.9); }
   }
 
   /* ---- GALERÍA (tira desplazable, sin lightbox) ---- */
@@ -387,10 +397,16 @@
   .gal-prev{ left: 1.4rem; }
   .gal-next{ right: 1.4rem; }
   @media (max-width: 700px){
-    .gal-slide{ height: clamp(260px, 54vh, 440px); }
+    /* mismas proporciones que en desktop: nada recortado, las horizontales simplemente quedan más chicas */
     .gal-btn{ display:none; }
-    .gal-track{ gap:0.8rem; padding: 0.5rem 1rem; }
-    .gal-slide img{ max-width: calc(100vw - 2rem); }
+    .gal-track{ gap:0.8rem; padding: 0.5rem 1rem; align-items:center; }
+    .gal-slide{ height:auto; display:flex; align-items:center; }
+    .gal-slide img{
+      height:auto; width:auto;
+      max-width: calc(100vw - 2rem);
+      max-height: 58vh;
+      object-fit: contain;
+    }
   }
 
   /* ---- Efectos de entrada: movimiento lateral sutil con un poco de desenfoque ---- */
@@ -524,9 +540,24 @@
     padding-bottom: 2px;
   }
   .yt-channel-link:hover{ color: var(--wine); border-color: var(--wine); }
+  .yt-channel-link .yt-ico{ display:none; }
   @media (max-width: 700px){
-    .more-row{ grid-template-columns: 1fr; justify-items:center; gap:1.4rem; }
-    .yt-channel-link{ grid-column:1; justify-self:center; margin-right:0; }
+    /* VER MÁS VIDEOS a la izquierda, VER EN YOUTUBE (sin subrayado, con ícono) a la derecha */
+    .more-row{ display:flex; justify-content:space-between; align-items:center; gap:0.6rem; }
+    .ver-mas-btn{ font-size:0.66rem; letter-spacing:0.1em; gap:0.3rem; }
+    .ver-mas-btn .arrow{ width:22px; }
+    .yt-channel-link{
+      margin-right:0; border-bottom:none; padding-bottom:0;
+      font-size:0.66rem; letter-spacing:0.1em; white-space:nowrap;
+      display:flex; align-items:center; gap:0.45rem;
+    }
+    .yt-channel-link .yt-arrow{ display:none; }
+    .yt-channel-link .yt-ico{ display:block; width:22px; height:22px; color:#c4302b; flex-shrink:0; }
+    .ver-mas-btn span:last-child{ white-space:nowrap; }
+  }
+  @media (max-width: 400px){
+    .ver-mas-btn, .yt-channel-link{ font-size:0.6rem; letter-spacing:0.07em; }
+    .yt-channel-link .yt-ico{ width:19px; height:19px; }
   }
 
   /* ---- CTA divider ---- */
@@ -557,6 +588,11 @@
   .cta-link:hover{ opacity:0.8; }
   .cta-link .arrow-right{ display:inline-block; margin-left:0.3em; transition: transform 0.25s ease; }
   .cta-link:hover .arrow-right{ transform: translateX(4px); }
+  @media (max-width: 700px){
+    .cta-divider{ padding: 2.2rem 1rem; }
+    .cta-box{ display:block; padding: 1.9rem 0.9rem; }
+    .cta-link{ font-size: clamp(0.92rem, 4.6vw, 1.2rem); letter-spacing:0.05em; line-height:1.55; text-wrap:balance; }
+  }
 
   /* ---- MUSICA (Tango Austral, dark section) ---- */
   #musica{ background: var(--choco); color: var(--ivory); max-width:none; padding:0; }
@@ -611,7 +647,14 @@
   .musica-video{ width:100%; }
   @media (max-width: 860px){
     .musica-grid{ grid-template-columns: 1fr; }
-    .musica-banner-col{ padding-left:0; }
+    .musica-banner-col{ padding-left:0; padding-top: 3.2rem; background:#000; }
+    /* el negro superior arranca más arriba (sobre el margen) y se apaga antes de llegar al logo */
+    .musica-banner-col::after{
+      background:
+        linear-gradient(to bottom, #000 0, #000 1.2rem, rgba(0,0,0,0) 3.4rem),
+        linear-gradient(to top,    #000 0%, rgba(0,0,0,0.75) 9%,  rgba(0,0,0,0) 26%),
+        linear-gradient(to left,   #000 0%, rgba(0,0,0,0.75) 7%,  rgba(0,0,0,0) 22%);
+    }
     .musica-body{ text-align:center; padding: 0 1.5rem; max-width:none; }
     .social-row{ justify-content:center; }
   }
@@ -650,6 +693,57 @@
     background: var(--wine);
     border-color: var(--wine);
     color: var(--ivory);
+  }
+  .pill-glow{ display:none; }
+  @media (max-width: 700px){
+    /* un único selector vertical: toca una opción o desliza arriba/abajo sobre la elegida */
+    .pill-row{
+      position:relative; display:flex; flex-direction:column; flex-wrap:nowrap; gap:0;
+      border-top: 1px solid var(--line-wine);
+      margin-bottom: 2.2rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pill-row label{
+      position:relative; display:flex; align-items:center; justify-content:space-between;
+      width:100%; padding: 1rem 0.35rem;
+      border:none; border-bottom: 1px solid var(--line-wine);
+      background: transparent;
+      font-size: 0.86rem; font-weight:500; letter-spacing: 0.03em;
+      color: var(--wine-dim);
+      transition: color .35s ease, padding-left .45s cubic-bezier(.22,.7,.2,1), background .45s ease;
+    }
+    .pill-row label::after{
+      content:""; flex-shrink:0;
+      width: 13px; height: 13px; border-radius:50%;
+      border: 1px solid var(--line-wine);
+      transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .pill-row input:checked + label{
+      background: linear-gradient(90deg, rgba(201,162,39,0.14), rgba(201,162,39,0) 82%);
+      border-color: var(--line-wine);
+      color: var(--wine); font-weight:700;
+      padding-left: 0.85rem;
+      touch-action: none;
+    }
+    .pill-row input:checked + label::after{
+      background: radial-gradient(circle, #fffbea 0 22%, var(--gold) 60%);
+      border-color: var(--gold);
+      box-shadow: 0 0 10px 2px rgba(201,162,39,0.55);
+    }
+    .pill-row input:focus-visible + label{ outline:1px dashed var(--gold); outline-offset:-3px; }
+    /* línea luminosa que se desliza hasta la opción elegida */
+    .pill-glow{
+      display:block; position:absolute; left:0; right:0; top:0; height:2px;
+      transform: translateY(var(--gy, 0px));
+      opacity: var(--go, 0);
+      pointer-events:none;
+      background: linear-gradient(90deg, rgba(201,162,39,0) 0%, var(--gold) 12%, #fffbea 32%, var(--gold) 50%, #fffbea 68%, var(--gold) 88%, rgba(201,162,39,0) 100%);
+      background-size: 220% 100%;
+      box-shadow: 0 0 9px 1px rgba(241,217,138,0.85), 0 0 24px 3px rgba(201,162,39,0.5);
+      transition: transform .5s cubic-bezier(.65,0,.35,1), opacity .4s ease;
+      animation: glowSweep 2.6s linear infinite;
+    }
+    @keyframes glowSweep{ from{ background-position: 0% 0; } to{ background-position: -220% 0; } }
   }
   .field{ margin-bottom: 1.8rem; }
   .field label{
@@ -738,10 +832,10 @@
   .footer-grid .footer-credit a{ text-decoration: underline; }
 
   @media (max-width: 560px){
-    .footer-grid{ grid-template-columns: 1fr; justify-items:center; text-align:center; }
-    .footer-grid > *:nth-child(3n+1),
-    .footer-grid > *:nth-child(3n+2),
-    .footer-grid > *:nth-child(3n+3){ text-align:center; }
+    footer{ padding: 2.4rem 1.1rem 1.4rem; }
+    .footer-grid{ column-gap: 0.6rem; font-size: 0.64rem; letter-spacing: 0.06em; }
+    .footer-grid .copyright,
+    .footer-grid .footer-credit{ font-size: 0.6rem; line-height:1.45; }
   }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -823,20 +917,20 @@
     <div class="gal-wrap">
       <button class="gal-btn gal-prev" type="button" aria-label="Foto anterior" data-i18n-aria="gal_prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="gal-track" tabindex="0" role="region" aria-label="Galería de fotos, desplazable" data-i18n-aria="gal_track">
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-01.jpg" alt="Florencia Rocca tocando el piano en un escenario" draggable="false" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-02.jpg" alt="Escena de un programa de televisión con piano" draggable="false" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-03.jpg" alt="Florencia Rocca al piano en el lobby de un hotel de lujo" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-04.jpg" alt="Florencia Rocca al piano en el gran lobby del Emirates Palace" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-05.jpg" alt="Florencia Rocca sonriendo al piano en un bar de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-06.jpg" alt="Florencia Rocca frente al Walt Disney Theatre de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-07.jpg" alt="Florencia Rocca al piano junto a una violinista en un lounge de crucero" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-08.jpg" alt="Florencia Rocca con músicos y artistas en el escenario de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-09.jpg" alt="Florencia Rocca al piano en el Emirates Palace, Abu Dhabi" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-10.jpg" alt="Florencia Rocca al piano con vista al mar en un crucero" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-11.jpg" alt="Florencia Rocca sonriendo al piano con micrófono" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-12.jpg" alt="Florencia Rocca tocando de noche en un hotel" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-13.jpg" alt="Florencia Rocca al piano en un elegante lounge de hotel" draggable="false" loading="lazy" decoding="async"></figure>
-      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-14.jpg" alt="Florencia Rocca tocando teclados con banda en vivo" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-01.jpg" width="1079" height="552" alt="Florencia Rocca tocando el piano en un escenario" draggable="false" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-02.jpg" width="1647" height="955" alt="Escena de un programa de televisión con piano" draggable="false" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-03.jpg" width="1080" height="1080" alt="Florencia Rocca al piano en el lobby de un hotel de lujo" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-04.jpg" width="1800" height="1012" alt="Florencia Rocca al piano en el gran lobby del Emirates Palace" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-05.jpg" width="1800" height="1350" alt="Florencia Rocca sonriendo al piano en un bar de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-06.jpg" width="1600" height="1200" alt="Florencia Rocca frente al Walt Disney Theatre de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-07.jpg" width="1800" height="1012" alt="Florencia Rocca al piano junto a una violinista en un lounge de crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-08.jpg" width="1600" height="1200" alt="Florencia Rocca con músicos y artistas en el escenario de un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-09.jpg" width="1350" height="1800" alt="Florencia Rocca al piano en el Emirates Palace, Abu Dhabi" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-10.jpg" width="1350" height="1800" alt="Florencia Rocca al piano con vista al mar en un crucero" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-11.jpg" width="1080" height="1080" alt="Florencia Rocca sonriendo al piano con micrófono" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-12.jpg" width="1350" height="1800" alt="Florencia Rocca tocando de noche en un hotel" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-13.jpg" width="1800" height="1350" alt="Florencia Rocca al piano en un elegante lounge de hotel" draggable="false" loading="lazy" decoding="async"></figure>
+      <figure class="gal-slide"><img src="https://img.florenciarocca.com/galeria-14.jpg" width="1200" height="1800" alt="Florencia Rocca tocando teclados con banda en vivo" draggable="false" loading="lazy" decoding="async"></figure>
       </div>
       <button class="gal-btn gal-next" type="button" aria-label="Foto siguiente" data-i18n-aria="gal_next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
@@ -851,7 +945,7 @@
           <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v15M6 13l6 6 6-6"/></svg></span>
           <span data-i18n="more_videos">Ver más videos</span>
         </button>
-        <a class="yt-channel-link" href="https://www.youtube.com/@florenciarocca?sub_confirmation=1" target="_blank" rel="noopener" data-i18n="yt_link">Ver en YouTube ↗</a>
+        <a class="yt-channel-link" href="https://www.youtube.com/@florenciarocca?sub_confirmation=1" target="_blank" rel="noopener" ><span data-i18n="yt_link">Ver en YouTube</span><span class="yt-arrow"> ↗</span><svg class="yt-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a>
       </div>
     </div>
   </section>
@@ -916,6 +1010,7 @@
 
             <input type="radio" name="tipo" id="tipo4" value="Otra consulta">
             <label for="tipo4" data-i18n="pill4">Otra consulta</label>
+            <span class="pill-glow" aria-hidden="true"></span>
           </div>
 
           <div class="field">
@@ -1198,7 +1293,7 @@
       bio5: 'Currently, I live in Argentina and I\u2019m part of Tango and Argentine Folklore duo \u201c<a class="bio-tango" href="https://tangoaustral.com" target="_blank" rel="noopener">Tango Austral</a>\u201d with my husband, Lautaro Carreras, on guitar, bandoneon and vocals. If you want live music for your event, to take piano/music theory lessons, or to sharpen your skills to work in the entertainment field, <a class="bio-link" href="#contact">contact me :)</a> If you want <a class="bio-link" href="https://sheetmusic.florenciarocca.com" target="_blank" rel="noopener">arrangements or sheet music, click here.</a>',
       gal_section: 'Performance photos', gal_prev: 'Previous photo', gal_next: 'Next photo',
       gal_track: 'Photo gallery, scrollable',
-      more_videos: 'See more videos', yt_link: 'Watch on YouTube \u2197',
+      more_videos: 'See more videos', yt_link: 'Watch on YouTube',
       cta: 'Get the sheet music and arrangements here',
       music_title: 'MY MUSIC',
       banner_alt: 'Tango Austral duo performing live',
@@ -1282,5 +1377,49 @@
   })();
 </script>
 
+
+<script>
+  // ---- Selector de consulta (mobile): línea luminosa + deslizar arriba/abajo ----
+  (function(){
+    const row = document.getElementById('pillRow'); if(!row) return;
+    const glow = row.querySelector('.pill-glow');
+    const radios = Array.from(row.querySelectorAll('input[type=radio]'));
+    const labels = radios.map(r => row.querySelector('label[for="'+r.id+'"]'));
+    const isMobile = () => window.matchMedia('(max-width: 700px)').matches;
+    function place(){
+      const i = radios.findIndex(r => r.checked);
+      if (i < 0 || !isMobile()){ row.style.setProperty('--go', 0); return; }
+      const l = labels[i];
+      row.style.setProperty('--gy', (l.offsetTop + l.offsetHeight - 1) + 'px');
+      row.style.setProperty('--go', 1);
+    }
+    radios.forEach(r => r.addEventListener('change', place));
+    window.addEventListener('resize', place);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(row);
+    new MutationObserver(place).observe(row, {subtree:true, childList:true, characterData:true});
+    place();
+    // deslizar sobre la opción elegida para cambiarla
+    let drag = false;
+    function pick(y){
+      const top = row.getBoundingClientRect().top;
+      const rel = y - top;
+      let idx = labels.findIndex(l => rel >= l.offsetTop && rel < l.offsetTop + l.offsetHeight);
+      if (idx < 0) idx = rel < 0 ? 0 : labels.length - 1;
+      if (!radios[idx].checked){
+        radios[idx].checked = true;
+        radios[idx].dispatchEvent(new Event('change', {bubbles:true}));
+        if (navigator.vibrate) navigator.vibrate(8);
+      }
+    }
+    row.addEventListener('pointerdown', e => {
+      if (!isMobile() || e.pointerType === 'mouse') return;
+      const i = radios.findIndex(r => r.checked);
+      if (i >= 0 && labels[i].contains(e.target)){ drag = true; try{ row.setPointerCapture(e.pointerId); }catch(_){} }
+    });
+    row.addEventListener('pointermove', e => { if (drag) pick(e.clientY); });
+    const end = () => { drag = false; };
+    row.addEventListener('pointerup', end); row.addEventListener('pointercancel', end);
+  })();
+</script>
 </body>
 </html>
