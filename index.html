@@ -790,6 +790,11 @@
     transition: opacity 0.25s ease;
   }
   .submit-btn:hover{ opacity:0.85; }
+  .submit-btn:disabled{ opacity:0.55; cursor:default; }
+  .hp{ position:absolute !important; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .form-status{ margin: 1.1rem 0 0; min-height: 1.4em; font-size: 0.88rem; line-height:1.5; color: var(--wine-dim); }
+  .form-status.ok{ color: var(--wine); font-weight:600; }
+  .form-status.error{ color: #a3342b; }
 
   .contact-side{
     display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -1035,7 +1040,9 @@
             <textarea id="f-mensaje" name="mensaje" required></textarea>
           </div>
 
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="submit-btn" data-i18n="f_send">Enviar consulta</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
 
         <div class="contact-side">
@@ -1163,21 +1170,46 @@
     });
   });
 
-  // ---- CONTACT FORM ----
-  document.getElementById('contactForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const form = e.target;
-    const tipoEl = form.querySelector('input[name="tipo"]:checked');
-    if (!tipoEl){ alert(I18N.t('alert_choose')); return; }
-    const tipo = tipoEl.value;
-    const nombre = form.nombre.value.trim();
-    const contacto = form.contacto.value.trim();
-    const mensaje = form.mensaje.value.trim();
-    if (!nombre || !contacto || !mensaje){ return; }
-    const body = `Tipo de consulta: ${tipo}\nIdioma del sitio: ${I18N.lang.toUpperCase()}\nNombre: ${nombre}\nWhatsApp/Email: ${contacto}\n\nMensaje:\n${mensaje}`;
-    const mailto = `mailto:florenciapianist@gmail.com?subject=${encodeURIComponent('NUEVA CONSULTA DESDE TU SITIO')}&body=${encodeURIComponent(body)}`;
-    window.location.href = mailto;
-  });
+  // ---- CONTACT FORM: se envía directo al mail de Florencia (sin abrir la app de mail de quien escribe) ----
+  (function(){
+    const API = 'https://sheetmusic.florenciarocca.com/api/portfolio-contact';
+    const form = document.getElementById('contactForm');
+    const btn = form.querySelector('.submit-btn');
+    const status = document.getElementById('formStatus');
+    const loadedAt = Date.now();
+    let sending = false;
+    function say(key, cls){ status.className = 'form-status' + (cls ? ' ' + cls : ''); status.textContent = key ? I18N.t(key) : ''; }
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      if (sending) return;
+      const tipoEl = form.querySelector('input[name="tipo"]:checked');
+      if (!tipoEl){ alert(I18N.t('alert_choose')); return; }
+      const nombre = form.nombre.value.trim();
+      const contacto = form.contacto.value.trim();
+      const mensaje = form.mensaje.value.trim();
+      if (!nombre || !contacto || !mensaje){ return; }
+      sending = true; btn.disabled = true; say('form_sending');
+      try {
+        const res = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tipo: tipoEl.value, nombre, contacto, mensaje,
+            lang: I18N.lang, website: form.elements.website.value,
+            elapsed: Date.now() - loadedAt
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error('send failed');
+        form.reset();
+        say('form_ok', 'ok');
+      } catch (err) {
+        say('form_error', 'error');
+      } finally {
+        sending = false; btn.disabled = false;
+      }
+    });
+  })();
   // ---- Galería: tira desplazable con flechas y arrastre (sin lightbox) ----
   (function(){
     const track = document.querySelector('.gal-track');
@@ -1318,6 +1350,9 @@
       copyright: '\u00a9 2026 \u2014 All rights reserved',
       credit: 'Website created by <a href="https://beprestance.com" target="_blank" rel="noopener">bePrestance</a>',
       alert_choose: 'Please choose an inquiry type.',
+      form_sending: 'Sending\u2026',
+      form_ok: 'Thank you! Your message was sent. I\u2019ll get back to you soon :)',
+      form_error: 'The message could not be sent. Please try again or message me on WhatsApp.',
       doc_title: 'Florencia Rocca \u2014 Pianist',
       doc_desc: 'Florencia Rocca, pianist. Portfolio, biography, the Tango Austral project and original sheet music.'
     };
@@ -1348,6 +1383,9 @@
     const galES = galImgs.map(i => i.getAttribute('alt'));
     const titleES = document.title, descES = docDescEl ? docDescEl.content : '';
     ES.alert_choose = 'Por favor, elegí una opción de consulta.';
+    ES.form_sending = 'Enviando\u2026';
+    ES.form_ok = '¡Gracias! Tu mensaje fue enviado. Te respondo pronto :)';
+    ES.form_error = 'No se pudo enviar el mensaje. Probá de nuevo o escribime por WhatsApp.';
     let lang = 'es';
 
     function detect(){
@@ -1407,6 +1445,8 @@
       row.style.setProperty('--go', 1);
     }
     radios.forEach(r => r.addEventListener('change', place));
+    const parentForm = row.closest('form');
+    if (parentForm) parentForm.addEventListener('reset', () => setTimeout(place, 0));
     window.addEventListener('resize', place);
     if (window.ResizeObserver) new ResizeObserver(place).observe(row);
     new MutationObserver(place).observe(row, {subtree:true, childList:true, characterData:true});
