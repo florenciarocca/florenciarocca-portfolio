@@ -234,6 +234,11 @@
   @media (max-width: 560px){
     .hero h1{ font-size: clamp(2.6rem, 13vw, 3.4rem); }
   }
+  @media (min-width: 861px) and (max-width: 1400px) and (orientation: portrait){
+    /* tablets grandes en vertical: que se vean la persona y el piano */
+    .hero-bg{ background-position: 12% center; }
+    .hero{ justify-content:flex-start; padding-top: 41vh; }
+  }
   @media (max-width: 860px){
     /* en vertical: encuadre para que se vean la persona y las teclas */
     .hero-bg{ height:100vh; background-position: 13% center; }
@@ -300,6 +305,10 @@
     content:"";
     position:absolute; inset:0;
     background: linear-gradient(90deg, transparent 40%, rgba(36,18,7,0.65) 75%, var(--choco) 100%);
+  }
+  @media (min-width: 861px) and (max-width: 1400px){
+    /* tablets: la columna de la foto es angosta; se corre el encuadre a la izquierda para que se vea la cara */
+    .bio-sticky{ background-position: 26% center; }
   }
   .bio-text-col{
     padding: 7rem 2.5rem 7rem 2.2rem;
